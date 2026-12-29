@@ -13,23 +13,18 @@ const catchUp = async ({ effects }: MigrationOpts) => {
 }
 
 export const current = VersionInfo.of({
-  version: '#blake:1.7.1:0',
+  version: '#blake:1.7.4:0',
   releaseNotes: {
-    en_US: `Builds Canary 1.7.1 and brings in the StartOS packaging updates made since 1.5.0.
+    en_US: `Updates Canary from 1.7.1 to 1.7.4.
 
-Security: Next.js 16.4.2 fixes two critical remote code execution advisories and a high-severity denial of service in the web interface. Canary does not use the affected features, but update anyway. The images are rebuilt on current Node.js 22 and Debian security updates.
+Fixes:
+- Background cleanup no longer removes a wallet that was just added, along with its contacts and alerts.
+- Slow Electrum servers get longer to answer, so wallets with a lot of history no longer fail to sync.
+- Dates and numbers follow your browser's region.
 
-Packaging:
-- A local ntfy is set up for notifications when it is installed.
-- Links to a local Mempool or Bitcoin Explorer open transactions there.
-- Show Login Credentials is replaced by Set Admin Password, which generates a new password and shows it once. An existing password keeps working but can no longer be displayed. If you do not have it saved, stop Canary and run Set Admin Password. Running it also signs out every session.
-- Select Electrum Server explains its choice and no longer preselects one.
+Security: updates Next.js, serde_json, busybox and other libraries that have published advisories, and the backend image's system libraries.
 
-Without a local explorer, transaction links now open on mempool.guide, which follows BLAKE2b, rather than mempool.space. A saved explorer choice is kept.
-
-Electrs is still not offered, since no StartOS package of it follows BLAKE2b. An install that had selected it is asked to choose Fulcrum.
-
-Nothing on disk changes, so this is an ordinary update with no resync.`,
+Nothing needs to be set up again, and wallets, contacts and settings are kept.`,
   },
   migrations: {
     up: catchUp,

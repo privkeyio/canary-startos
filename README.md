@@ -120,7 +120,7 @@ One interface.
 
 Bound on the `ui-multi` MultiHost over HTTP and not masked. The back end listens on 3001 inside the service and is never exported.
 
-A server upgraded from the StartOS 0.3.5 package also carried that version's `web-ui` host. The migration into `#blake:1.7.1:0` retires it, freeing its port; addresses added to it are not moved to `ui-multi`.
+A server upgraded from the StartOS 0.3.5 package also carried that version's `web-ui` host. The migration into this version retires it, freeing its port; addresses added to it are not moved to `ui-multi`.
 
 At startup, the package reads every enabled browser-reachable URL from this
 interface. It passes a preferred HTTPS `.local` URL as `FRONTEND_URL` and all

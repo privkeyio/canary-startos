@@ -19,7 +19,7 @@ const electrumBinding = {
 } as const
 
 /**
- * The selected Electrum server's `tcp://<bridge ip>:<port>` for
+ * The selected Electrum server's `tcp://<bridge address>` for
  * `CANARY_ELECTRUM_URL` (replaces `${electrum}.startos:50001`). A reactive
  * `.const()` on just the bridge address (doctrine v3): a server update is 0
  * restarts, install/uninstall/port-change is one healing restart. Resolves
