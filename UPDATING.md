@@ -22,5 +22,5 @@ The Upstream Parity workflow opens an issue when a newer release exists.
    ```
 
 3. Bump `version` in `startos/versions/current.ts` to `#blake:<new version>:0` and write its release notes.
-4. Merge the Start9-Community package's matching update, keeping this fork's deltas: the `#blake` Fulcrum range, no Electrs, and images built from the submodule.
+4. Merge the Start9-Community package's matching update, keeping this fork's deltas: the `#blake` Fulcrum range, no Electrs, images built from the submodule, the new `jwtSecret` in Set Admin Password, the `catchUp` migration with its `^1` edge, and our own build workflow.
 5. `make` and install on a StartOS box, then confirm a wallet syncs and the Server health check passes.

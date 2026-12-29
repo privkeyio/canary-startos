@@ -15,11 +15,12 @@ const catchUp = async ({ effects }: MigrationOpts) => {
 export const current = VersionInfo.of({
   version: '#blake:1.7.4:0',
   releaseNotes: {
-    en_US: `Updates Canary from 1.7.1 to 1.7.4.
+    en_US: `Updates Canary from 1.7.1 to 1.7.4. Requires StartOS 0.4.3 or later.
 
 Fixes:
 - Background cleanup no longer removes a wallet that was just added, along with its contacts and alerts.
 - Slow Electrum servers get longer to answer, so wallets with a lot of history no longer fail to sync.
+- Transaction links to a local Mempool or Bitcoin Explorer open at an address your browser can reach.
 - Dates and numbers follow your browser's region.
 
 Security: updates Next.js, serde_json, busybox and other libraries that have published advisories, and the backend image's system libraries.
