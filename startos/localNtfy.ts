@@ -1,7 +1,7 @@
-import { T, utils } from '@start9labs/start-sdk'
+import { T } from '@start9labs/start-sdk'
 import {
   uiHostId as ntfyUiHostId,
-  uiInterfaceId as ntfyUiInterfaceId,
+  uiPort as ntfyUiPort,
 } from 'ntfy-startos/startos/utils'
 import { storeJson } from './fileModels/store.json'
 import { sdk } from './sdk'
@@ -25,24 +25,16 @@ export async function isNtfyInstalled(effects: T.Effects): Promise<boolean> {
     .const()
 }
 
-function ntfyBridgeUrl(host: utils.FilledHost | null): string | null {
-  const iface =
-    host &&
-    Object.values(host.bindings)
-      .flatMap((binding) => Object.values(binding.interfaces))
-      .find((candidate) => candidate.id === ntfyUiInterfaceId)
-
-  return (
-    iface?.addressInfo
-      .filter({ kind: 'bridge', predicate: (address) => !address.ssl })
-      .format('urlstring')[0] ?? null
-  )
-}
-
 async function getNtfyPublishUrl(effects: T.Effects): Promise<string | null> {
-  return sdk.host
-    .get(effects, { packageId: 'ntfy', hostId: ntfyUiHostId }, ntfyBridgeUrl)
+  const addr = await sdk.host
+    .getBridgeAddress(effects, {
+      packageId: 'ntfy',
+      hostId: ntfyUiHostId,
+      internalPort: ntfyUiPort,
+      ssl: false,
+    })
     .const()
+  return addr && `http://${addr}`
 }
 
 function parseProvisioningResult(
